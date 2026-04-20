@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetroVault — Classic Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --gray-100:#f5f5f5;
+  --gray-200:#e8e8e8;
+  --gray-400:#9e9e9e;
+  --gray-600:#555555;
+  --border:1px solid #1a1a1a;
+  --border-light:1px solid #e0e0e0;
+  --transition:0.2s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--white);color:var(--black);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:56px;border-bottom:var(--border);position:sticky;top:0;background:var(--white);z-index:100}
+.nav-logo{font-size:13px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;text-decoration:none;color:var(--black)}
+.nav-logo span{opacity:.4;font-weight:300}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;color:var(--gray-600);transition:color var(--transition)}
+.nav-links a:hover{color:var(--black)}
+
+/* HERO */
+.hero{padding:80px 40px 60px;border-bottom:var(--border-light)}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gray-400);margin-bottom:16px}
+.hero h1{font-size:clamp(32px,5vw,64px);font-weight:900;letter-spacing:-0.03em;line-height:1;text-transform:uppercase;max-width:700px}
+.hero h1 em{font-style:normal;-webkit-text-stroke:1px var(--black);color:transparent}
+.hero-sub{margin-top:20px;font-size:13px;color:var(--gray-600);font-weight:400;max-width:500px;line-height:1.7}
+.hero-meta{margin-top:32px;display:flex;gap:40px}
+.hero-stat{display:flex;flex-direction:column;gap:4px}
+.hero-stat span:first-child{font-size:24px;font-weight:700}
+.hero-stat span:last-child{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray-400)}
+
+/* FILTER BAR */
+.filter-bar{padding:20px 40px;border-bottom:var(--border-light);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filter-label{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray-400);margin-right:4px}
+.filter-btn{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:7px 16px;border:var(--border-light);background:var(--white);cursor:pointer;transition:all var(--transition)}
+.filter-btn:hover{border-color:var(--black)}
+.filter-btn.active{background:var(--black);color:var(--white);border-color:var(--black)}
+
+/* GAME GRID */
+.grid-section{padding:32px 40px 80px}
+.grid-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.grid-count{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-400)}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;border:var(--border)}
+.game-card{background:var(--white);cursor:pointer;transition:all var(--transition);position:relative;overflow:hidden;display:flex;flex-direction:column;border-right:var(--border);border-bottom:var(--border)}
+.game-card:hover{background:var(--gray-100);z-index:2;transform:scale(1.01)}
+.card-img{width:100%;aspect-ratio:4/3;background:var(--gray-100);overflow:hidden;position:relative;border-bottom:var(--border-light)}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s ease}
+.game-card:hover .card-img img{transform:scale(1.04)}
+.card-corner{position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.92);border:var(--border-light);padding:3px 7px;font-size:8px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--black);line-height:1.2}
+.card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:4px}
+.card-series{font-size:9px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray-400)}
+.card-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;line-height:1.3}
+.card-year{font-size:10px;font-weight:500;color:var(--gray-600);margin-top:2px}
+.card-detail{font-size:9px;color:var(--gray-400);font-weight:400;margin-top:auto;padding-top:8px}
+.card-platform{display:inline-block;font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 7px;border:var(--border-light);color:var(--gray-600);margin-top:4px}
+
+/* DETAILS PAGE */
+.details-page{display:none}
+.back-btn{display:flex;align-items:center;gap:8px;padding:16px 40px;border-bottom:var(--border-light);cursor:pointer;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray-600);transition:color var(--transition);background:none;border-left:none;border-right:none;border-top:none;width:100%;text-align:left}
+.back-btn:hover{color:var(--black)}
+.back-arrow{font-size:16px;line-height:1}
+.details-main{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:var(--border-light)}
+@media(max-width:768px){.details-main{grid-template-columns:1fr}}
+.details-img-wrap{border-right:var(--border-light);padding:40px;display:flex;align-items:flex-start;justify-content:center;background:var(--gray-100)}
+.details-img{width:100%;max-width:340px;border:var(--border);display:block}
+.details-img.portrait{max-width:200px}
+.details-info{padding:48px 40px;display:flex;flex-direction:column;gap:0}
+.details-eyebrow{font-size:9px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gray-400);margin-bottom:12px}
+.details-title{font-size:clamp(20px,3vw,36px);font-weight:900;text-transform:uppercase;letter-spacing:-0.02em;line-height:1.1;margin-bottom:20px}
+.rom-badge{display:inline-flex;align-items:center;padding:5px 12px;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:28px;color:var(--white)}
+.dates-section{margin-bottom:28px}
+.dates-label{font-size:9px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray-400);margin-bottom:12px}
+.date-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:var(--border-light)}
+.date-row:last-child{border-bottom:var(--border-light)}
+.date-icon{width:28px;height:28px;border:var(--border-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.date-icon svg{width:14px;height:14px}
+.date-region{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-600);width:60px}
+.date-value{font-size:11px;font-weight:500;color:var(--black)}
+.play-btn{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 32px;background:var(--black);color:var(--white);border:none;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all var(--transition);margin-top:8px;width:100%}
+.play-btn:hover{background:#333}
+.play-triangle{width:0;height:0;border-style:solid;border-width:7px 0 7px 14px;border-color:transparent transparent transparent var(--white)}
+
+/* PLOT SECTION */
+.plot-section{padding:48px 40px 80px}
+.plot-heading{font-size:10px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:24px;padding-bottom:16px;border-bottom:var(--border-light)}
+.plot-text{font-size:14px;line-height:1.85;color:var(--gray-600);max-width:720px}
+.plot-text p{margin-bottom:1em}
+.plot-error{font-size:12px;color:var(--gray-400)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:1000;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
+.modal-overlay.active{display:flex}
+.modal-box{background:var(--white);width:100%;max-width:560px;border:var(--border)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:var(--border-light)}
+.modal-title{font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase}
+.modal-close{background:none;border:none;cursor:pointer;font-size:20px;line-height:1;color:var(--gray-400);padding:0 4px;transition:color var(--transition)}
+.modal-close:hover{color:var(--black)}
+.modal-body{padding:32px 24px}
+.modal-message{font-size:14px;line-height:1.7;color:var(--gray-600);margin-bottom:28px}
+.modal-message strong{color:var(--black);font-weight:700}
+.file-drop{border:1px dashed var(--gray-400);padding:32px;text-align:center;cursor:pointer;transition:all var(--transition);position:relative}
+.file-drop:hover,.file-drop.dragover{border-color:var(--black);background:var(--gray-100)}
+.file-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file-drop-icon{width:40px;height:40px;margin:0 auto 12px;border:var(--border-light);display:flex;align-items:center;justify-content:center}
+.file-drop-icon svg{width:20px;height:20px;stroke:var(--gray-400)}
+.file-drop-text{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-600)}
+.file-drop-sub{font-size:10px;color:var(--gray-400);margin-top:6px}
+.file-selected{margin-top:16px;padding:12px 16px;background:var(--gray-100);border:var(--border-light);display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600}
+.file-selected-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:var(--gray-600)}
+.launch-btn{width:100%;margin-top:20px;padding:16px;background:var(--black);color:var(--white);border:none;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:background var(--transition);display:none}
+.launch-btn.visible{display:block}
+.launch-btn:hover{background:#333}
+.launch-btn.disabled{background:#ccc;cursor:not-allowed;color:#888}
+.launch-btn.disabled:hover{background:#ccc}
+.rom-error{display:flex;align-items:flex-start;gap:12px;margin-top:14px;padding:14px 16px;border:1px solid #e53935;background:#fff5f5}
+.rom-error.hidden{display:none}
+.rom-error-icon{font-size:14px;color:#e53935;font-weight:700;flex-shrink:0;margin-top:1px}
+.rom-error-text{display:flex;flex-direction:column;gap:4px}
+.rom-error-text strong{font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#c62828}
+.rom-error-text span{font-size:11px;color:#555;line-height:1.5}
+
+/* EMULATOR */
+.emulator-wrap{display:none;position:fixed;inset:0;background:#000;z-index:1001;flex-direction:column}
+.emulator-wrap.active{display:flex}
+.emulator-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #222;flex-shrink:0;background:#111}
+.emulator-game-name{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#fff}
+.emulator-bar-right{display:flex;align-items:center;gap:12px}
+.emulator-status{font-size:9px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#666}
+.emulator-status.loading{color:#f5a623;animation:pulse 1s infinite}
+.emulator-status.ready{color:#4caf50}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.emulator-close{background:none;border:1px solid #333;color:#fff;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:8px 16px;cursor:pointer;transition:border-color var(--transition)}
+.emulator-close:hover{border-color:#fff}
+#emulator-container{flex:1;width:100%;overflow:hidden;position:relative;background:#000}
+#emulator-container #game{width:100%;height:100%;display:block}
+.emu-loading-screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#000;z-index:10}
+.emu-loading-title{font-size:11px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:#fff}
+.emu-loading-sub{font-size:10px;color:#555;letter-spacing:0.1em}
+.emu-loading-bar{width:200px;height:2px;background:#222;position:relative;overflow:hidden}
+.emu-loading-bar::after{content:'';position:absolute;left:-40%;width:40%;height:100%;background:#fff;animation:slide 1s infinite linear}
+@keyframes slide{to{left:140%}}
+.emu-error-screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000;z-index:10;text-align:center;padding:40px}
+.emu-error-title{font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#e53935}
+.emu-error-msg{font-size:12px;color:#888;max-width:400px;line-height:1.6}
+.emu-error-steps{text-align:left;margin-top:8px}
+.emu-error-steps li{font-size:11px;color:#666;margin-bottom:6px;line-height:1.5}
+.emu-retry-btn{padding:10px 24px;border:1px solid #555;background:none;color:#fff;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;margin-top:8px;transition:border-color .2s}
+.emu-retry-btn:hover{border-color:#fff}
+
+/* FOOTER */
+footer{border-top:var(--border);padding:32px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;gap:16px}
+.footer-logo{font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase}
+.footer-note{font-size:10px;color:var(--gray-400)}
+
+/* UTILS */
+.hidden{display:none!important}
+
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .hero{padding:40px 20px 32px}
+  .filter-bar{padding:16px 20px}
+  .grid-section{padding:20px 20px 60px}
+  .game-grid{grid-template-columns:repeat(2,1fr)}
+  .back-btn{padding:12px 20px}
+  .details-img-wrap{padding:24px 20px;border-right:none;border-bottom:var(--border-light)}
+  .details-info{padding:24px 20px}
+  .plot-section{padding:32px 20px 60px}
+  footer{padding:24px 20px;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" id="nav-logo" href="#"><span>◈</span> RetroVault</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showHome()">Library</a></li>
+    <li><a href="https://emulatorjs.org" target="_blank">Emulators</a></li>
+  </ul>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home-page">
+  <section class="hero">
+    <p class="hero-eyebrow">Classic Gaming Archive</p>
+    <h1>Play <em>Retro</em><br>Games Online</h1>
+    <p class="hero-sub">A curated collection of classic Nintendo and Sega titles from the golden age of gaming. Browse, explore, and play.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><span>16</span><span>Games</span></div>
+      <div class="hero-stat"><span>2</span><span>Franchises</span></div>
+      <div class="hero-stat"><span>1985–99</span><span>Era</span></div>
+    </div>
+  </section>
+
+  <div class="filter-bar">
+    <span class="filter-label">Filter</span>
+    <button class="filter-btn active" onclick="filterGames('all',this)">All</button>
+    <button class="filter-btn" onclick="filterGames('mario',this)">Mario</button>
+    <button class="filter-btn" onclick="filterGames('sonic',this)">Sonic</button>
+  </div>
+
+  <section class="grid-section">
+    <div class="grid-header">
+      <span class="grid-count" id="grid-count">16 titles</span>
+    </div>
+    <div class="game-grid" id="game-grid"></div>
+  </section>
+</div>
+
+<!-- DETAILS PAGE -->
+<div id="details-page" class="details-page">
+  <button class="back-btn" onclick="showHome()">
+    <span class="back-arrow">←</span> Back to Library
+  </button>
+  <div class="details-main">
+    <div class="details-img-wrap">
+      <img id="d-img" class="details-img" src="" alt="">
+    </div>
+    <div class="details-info">
+      <p class="details-eyebrow" id="d-series"></p>
+      <h2 class="details-title" id="d-title"></h2>
+      <div class="rom-badge" id="d-badge"></div>
+      <div class="dates-section">
+        <p class="dates-label">Release Dates</p>
+        <div class="date-row">
+          <div class="date-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <span class="date-region">Japan</span>
+          <span class="date-value" id="d-jp">—</span>
+        </div>
+        <div class="date-row">
+          <div class="date-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 10h18"/></svg>
+          </div>
+          <span class="date-region">USA</span>
+          <span class="date-value" id="d-us">—</span>
+        </div>
+        <div class="date-row">
+          <div class="date-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a9 9 0 100 18A9 9 0 0012 3z"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3c-2.4 3-3.8 6-3.8 9s1.4 6 3.8 9M12 3c2.4 3 3.8 6 3.8 9s-1.4 6-3.8 9"/></svg>
+          </div>
+          <span class="date-region">Europe</span>
+          <span class="date-value" id="d-eu">—</span>
+        </div>
+      </div>
+      <button class="play-btn" id="play-btn" onclick="openModal()">
+        <div class="play-triangle"></div>
+        Play Now
+      </button>
+    </div>
+  </div>
+  <div class="plot-section">
+    <p class="plot-heading">Plot</p>
+    <div id="plot-content" class="plot-loading">Loading plot from Wikipedia…</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">Load ROM</span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-message">
+        To play <strong id="modal-game-title"></strong>, upload your ROM file. Expected format: <strong id="modal-expected-fmt"></strong>.
+      </p>
+      <div class="file-drop" id="file-drop">
+        <input type="file" id="rom-input" accept=".nes,.sfc,.smc,.gba,.gb,.gbc,.gen,.bin,.z64,.n64,.v64,.nds,.sms,.gg,.pce,.col,.a26" onchange="handleFile(this)">
+        <div class="file-drop-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <p class="file-drop-text">Choose or Drop ROM File</p>
+        <p class="file-drop-sub">.nes .sfc .smc .gba .gb .gbc and more</p>
+      </div>
+      <div class="file-selected hidden" id="file-selected">
+        <span>📁</span>
+        <span class="file-selected-name" id="file-name"></span>
+      </div>
+      <div class="rom-error hidden" id="rom-error">
+        <div class="rom-error-icon">✕</div>
+        <div class="rom-error-text">
+          <strong id="rom-error-title"></strong>
+          <span id="rom-error-detail"></span>
+        </div>
+      </div>
+      <button class="launch-btn" id="launch-btn" onclick="launchEmulator()">Launch Emulator →</button>
+    </div>
+  </div>
+</div>
+
+<!-- EMULATOR -->
+<div class="emulator-wrap" id="emulator-wrap">
+  <div class="emulator-bar">
+    <span class="emulator-game-name" id="emu-game-name"></span>
+    <div class="emulator-bar-right">
+      <span class="emulator-status loading" id="emu-status">Loading…</span>
+      <button class="emulator-close" onclick="closeEmulator()">✕ Exit Game</button>
+    </div>
+  </div>
+  <div id="emulator-container">
+    <div id="game"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">◈ RetroVault</span>
+  <span class="footer-note">More games are coming soon. Stay tuned!</span>
+</footer>
+
+<script>
+// ─── GAME DATA ───────────────────────────────────────────────────────────────
+const GAMES = [
+  {
+    id: 1, series: "mario", platform: "NES", portrait: true,
+    title: "Super Mario Bros.",
+    year: 1985, romSize: 40,
+    img: "https://upload.wikimedia.org/wikipedia/en/0/03/Super_Mario_Bros._box.png",
+    detail: "The platformer that started it all.",
+    dates: { jp: "September 13, 1985", us: "October 18, 1985", eu: "May 15, 1987" },
+    wiki: "Super_Mario_Bros.",
+    romTitles: ["SUPER MARIO BROS", "SUPER MARIO BROS."]
+  },
+  {
+    id: 2, series: "mario", platform: "NES", portrait: true,
+    title: "Super Mario Bros. 2",
+    year: 1988, romSize: 128,
+    img: "https://upload.wikimedia.org/wikipedia/en/7/78/Super_Mario_Bros._2_box_art.png",
+    detail: "Doki Doki Panic reimagined.",
+    dates: { jp: "September 14, 1992", us: "October 9, 1988", eu: "April 28, 1989" },
+    wiki: "Super_Mario_Bros._2",
+    romTitles: ["SUPER MARIO BROS 2", "SUPER MARIO USA", "SUPER MARIO BROS. 2"]
+  },
+  {
+    id: 3, series: "mario", platform: "NES", portrait: true,
+    title: "Super Mario Bros. 3",
+    year: 1988, romSize: 384,
+    img: "https://upload.wikimedia.org/wikipedia/en/a/a5/Super_Mario_Bros._3_coverart.png",
+    detail: "Worlds, suits, and Bowser's kids.",
+    dates: { jp: "October 23, 1988", us: "February 12, 1990", eu: "August 29, 1991" },
+    wiki: "Super_Mario_Bros._3",
+    romTitles: ["SUPER MARIO BROS 3", "SUPER MARIO BROS. 3"]
+  },
+  {
+    id: 4, series: "mario", platform: "Game Boy", portrait: true,
+    title: "Super Mario Land",
+    year: 1989, romSize: 64,
+    img: "https://upload.wikimedia.org/wikipedia/en/2/22/Super-mario-land-gameboy-boxart.png",
+    detail: "Mario's first portable adventure.",
+    dates: { jp: "April 21, 1989", us: "July 31, 1989", eu: "September 28, 1990" },
+    wiki: "Super_Mario_Land",
+    romTitles: ["SUPER MARIOLAND", "SUPER MARIO LAND"]
+  },
+  {
+    id: 5, series: "mario", platform: "SNES", portrait: false,
+    title: "Super Mario World",
+    year: 1990, romSize: 512,
+    img: "https://upload.wikimedia.org/wikipedia/en/3/32/Super_Mario_World_Coverart.png",
+    detail: "Yoshi's debut. 96 exits to find.",
+    dates: { jp: "November 21, 1990", us: "August 23, 1991", eu: "April 11, 1992" },
+    wiki: "Super_Mario_World",
+    romTitles: ["SUPER MARIO WORLD", "SUPER MARIOWORLD"]
+  },
+  {
+    id: 6, series: "mario", platform: "SNES", portrait: false,
+    title: "Super Mario Kart",
+    year: 1992, romSize: 512,
+    img: "https://upload.wikimedia.org/wikipedia/en/3/38/Supermariokart_box.JPG",
+    detail: "8 racers, 20 tracks, 1 winner.",
+    dates: { jp: "August 27, 1992", us: "September 1, 1992", eu: "January 21, 1993" },
+    wiki: "Super_Mario_Kart",
+    romTitles: ["SUPER MARIO KART", "SUPER MARIOKART"]
+  },
+  {
+    id: 7, series: "mario", platform: "SNES", portrait: false,
+    title: "Super Mario All-Stars",
+    year: 1993, romSize: 2048,
+    img: "https://upload.wikimedia.org/wikipedia/en/3/3c/Super_Mario_All_Stars_%28game_box_art%29.jpg",
+    detail: "4 classics remastered in one cart.",
+    dates: { jp: "July 14, 1993", us: "August 11, 1993", eu: "December 16, 1993" },
+    wiki: "Super_Mario_All-Stars",
+    romTitles: ["SUPER MARIO ALL-STARS", "SUPER MARIO ALLSTARS", "SUPER MARIO ALL STARS", "MARIO ALL-STARS"]
+  },
+  {
+    id: 8, series: "mario", platform: "SNES", portrait: false,
+    title: "Yoshi's Island",
+    year: 1995, romSize: 4096,
+    img: "https://upload.wikimedia.org/wikipedia/en/9/9a/Yoshi%27s_Island_%28Super_Mario_World_2%29_box_art.jpg",
+    detail: "Baby Mario carried by a loyal Yoshi.",
+    dates: { jp: "August 5, 1995", us: "October 4, 1995", eu: "October 5, 1995" },
+    wiki: "Yoshi%27s_Island",
+    romTitles: ["YOSHI", "YOSHIS ISLAND", "YOSHI'S ISLAND", "SUPER MARIO WORLD 2", "SMW2", "SMW2+YOSHI", "YOSHIISLAND", "YOSHI S ISLAND"]
+  },
+  {
+    id: 9, series: "mario", platform: "SNES", portrait: false,
+    title: "Super Mario RPG",
+    year: 1996, romSize: 4096,
+    img: "https://upload.wikimedia.org/wikipedia/en/8/89/SuperMarioRPGSNESCoverArtUS.jpg",
+    detail: "Square and Nintendo team up.",
+    dates: { jp: "March 9, 1996", us: "May 13, 1996", eu: "N/A" },
+    wiki: "Super_Mario_RPG",
+    romTitles: ["SUPER MARIO RPG", "MARIO RPG"]
+  },
+  {
+    id: 10, series: "mario", platform: "N64", portrait: false,
+    title: "Super Mario 64",
+    year: 1996, romSize: 8192,
+    img: "https://upload.wikimedia.org/wikipedia/en/e/e9/Super_Mario_64.png",
+    detail: "3D gaming's defining moment.",
+    dates: { jp: "June 23, 1996", us: "September 29, 1996", eu: "March 1, 1997" },
+    wiki: "Super_Mario_64",
+    romTitles: ["SUPER MARIO 64", "SUPERMARIO64"]
+  },
+  {
+    id: 11, series: "mario", platform: "N64", portrait: false,
+    title: "Mario Kart 64",
+    year: 1996, romSize: 8192,
+    img: "https://upload.wikimedia.org/wikipedia/en/a/a1/Mario_Kart_64.jpg",
+    detail: "Four-player chaos on 16 tracks.",
+    dates: { jp: "December 14, 1996", us: "February 10, 1997", eu: "June 24, 1997" },
+    wiki: "Mario_Kart_64",
+    romTitles: ["MARIO KART 64", "MARIOKART64"]
+  },
+  {
+    id: 12, series: "mario", platform: "GBC", portrait: true,
+    title: "Mario Deluxe",
+    year: 1999, romSize: 512,
+    img: "https://upload.wikimedia.org/wikipedia/en/2/2e/Super_Mario_Bros._Deluxe_Cover.jpg",
+    detail: "SMB1 reimagined for the Game Boy Color.",
+    dates: { jp: "March 1, 2000", us: "May 10, 1999", eu: "December 1, 1999" },
+    wiki: "Super_Mario_Bros._Deluxe",
+    romTitles: ["SUPER MARIO BROS. DELUXE", "SUPER MARIO BROS DELUXE", "MARIODELUXE", "MARIO DELUXE"]
+  },
+  {
+    id: 13, series: "sonic", platform: "Mega Drive", portrait: false,
+    title: "Sonic the Hedgehog",
+    year: 1991, romSize: 512,
+    img: "https://upload.wikimedia.org/wikipedia/en/b/ba/Sonic_the_Hedgehog_1_Genesis_box_art.jpg",
+    detail: "Sega's blue blur makes his debut.",
+    dates: { jp: "July 26, 1991", us: "June 23, 1991", eu: "June 21, 1991" },
+    wiki: "Sonic_the_Hedgehog_(1991_video_game)",
+    romTitles: ["SONIC THE HEDGEHOG", "SONIC THE HEDGEHOG  "]
+  },
+  {
+    id: 14, series: "sonic", platform: "Mega Drive", portrait: false,
+    title: "Sonic the Hedgehog 2",
+    year: 1992, romSize: 1024,
+    img: "https://upload.wikimedia.org/wikipedia/en/0/0c/Sonic_2_US_Cover.jpg",
+    detail: "Tails joins the adventure.",
+    dates: { jp: "November 21, 1992", us: "November 24, 1992", eu: "November 24, 1992" },
+    wiki: "Sonic_the_Hedgehog_2_(16-bit)",
+    romTitles: ["SONIC THE HEDGEHOG 2", "SONIC THE HEDGEHOG2"]
+  },
+  {
+    id: 15, series: "sonic", platform: "Mega Drive", portrait: false,
+    title: "Sonic Spinball",
+    year: 1993, romSize: 1024,
+    img: "https://upload.wikimedia.org/wikipedia/en/7/71/Sonic_Spinball_box_art.png",
+    detail: "Sonic as a pinball. Literally.",
+    dates: { jp: "December 10, 1993", us: "November 23, 1993", eu: "November 23, 1993" },
+    wiki: "Sonic_Spinball",
+    romTitles: ["SONIC SPINBALL", "SONIC THE HEDGEHOG SPINBALL"]
+  },
+  {
+    id: 16, series: "sonic", platform: "Mega Drive", portrait: false,
+    title: "Sonic the Hedgehog 3",
+    year: 1994, romSize: 2048,
+    img: "https://upload.wikimedia.org/wikipedia/en/0/07/Sonic3-box-us-225.jpg",
+    detail: "Knuckles. An ark. A great betrayal.",
+    dates: { jp: "May 27, 1994", us: "February 2, 1994", eu: "February 24, 1994" },
+    wiki: "Sonic_the_Hedgehog_3",
+    romTitles: ["SONIC THE HEDGEHOG 3", "SONIC THE HEDGEHOG3"]
+  }
+];
+
+// ─── ROM SIZE COLOR ───────────────────────────────────────────────────────────
+function getRomColor(kb) {
+  if (kb < 384)        return { bg: "#1565C0", label: kb + " KB" };
+  if (kb < 768)        return { bg: "#1B5E20", label: kb + " KB" };
+  if (kb < 1024)       return { bg: "#388E3C", label: kb + " KB" };
+  if (kb < 4096)       return { bg: "#F9A825", label: (kb/1024).toFixed(1) + " MB" };
+  if (kb < 8192)       return { bg: "#E65100", label: (kb/1024).toFixed(0) + " MB" };
+  if (kb < 16384)      return { bg: "#B71C1C", label: (kb/1024).toFixed(0) + " MB" };
+  if (kb < 32768)      return { bg: "#7B1FA2", label: (kb/1024).toFixed(0) + " MB" };
+  return                      { bg: "#4A148C", label: (kb/1024).toFixed(0) + " MB" };
+}
+
+// ─── RENDER HOME ─────────────────────────────────────────────────────────────
+let currentFilter = "all";
+let currentGame = null;
+let selectedFile = null;
+
+function renderGrid(filter) {
+  const grid = document.getElementById("game-grid");
+  const count = document.getElementById("grid-count");
+  const filtered = filter === "all" ? GAMES : GAMES.filter(g => g.series === filter);
+  count.textContent = filtered.length + " title" + (filtered.length !== 1 ? "s" : "");
+  grid.innerHTML = filtered.map(g => {
+    const color = getRomColor(g.romSize);
+    return `
+    <div class="game-card" onclick="showDetails(${g.id})">
+      <div class="card-img">
+        <img src="${g.img}" alt="${g.title}" loading="lazy" onerror="this.style.display='none'">
+        <div class="card-corner">${g.platform}</div>
+      </div>
+      <div class="card-body">
+        <span class="card-series">${g.series.toUpperCase()}</span>
+        <span class="card-title">${g.title.toUpperCase()}</span>
+        <span class="card-year">${g.year}</span>
+        <span class="card-detail">${g.detail}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function filterGames(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderGrid(f);
+}
+
+// ─── SHOW DETAILS ─────────────────────────────────────────────────────────────
+function showDetails(id) {
+  currentGame = GAMES.find(g => g.id === id);
+  if (!currentGame) return;
+
+  document.getElementById("home-page").style.display = "none";
+  const dp = document.getElementById("details-page");
+  dp.style.display = "block";
+
+  const color = getRomColor(currentGame.romSize);
+  document.getElementById("d-series").textContent = currentGame.series.toUpperCase() + " · " + currentGame.platform;
+  document.getElementById("d-title").textContent = currentGame.title.toUpperCase();
+  document.getElementById("d-badge").textContent = color.label;
+  document.getElementById("d-badge").style.background = color.bg;
+  document.getElementById("d-jp").textContent = currentGame.dates.jp;
+  document.getElementById("d-us").textContent = currentGame.dates.us;
+  document.getElementById("d-eu").textContent = currentGame.dates.eu;
+
+  const img = document.getElementById("d-img");
+  img.src = currentGame.img;
+  img.alt = currentGame.title;
+  img.className = "details-img" + (currentGame.portrait ? " portrait" : "");
+
+  document.getElementById("emu-game-name").textContent = currentGame.title.toUpperCase();
+
+  fetchPlot(currentGame.wiki);
+  window.scrollTo(0, 0);
+}
+
+function showHome() {
+  document.getElementById("details-page").style.display = "none";
+  document.getElementById("home-page").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+// ─── CUSTOM PLOTS ─────────────────────────────────────────────────────────────
+const PLOTS = {
+  1: `Mario and his brother Luigi live in the Mushroom Kingdom, a peaceful realm ruled by Princess Toadstool. One day, the Koopa King Bowser launches a devastating invasion, transforming the kingdom's inhabitants into bricks, stones, and plants using dark magic. Princess Toadstool is kidnapped and taken deep into Bowser's castle.
+
+Mario sets out alone across eight treacherous worlds — desert plains, underwater caverns, frozen tundras, and fiery castles — stomping Goombas, dodging Koopa Troopas, and smashing question-mark blocks to find power-ups. At the end of each world, a false Bowser deceives him, until he finally reaches the real Bowser and defeats him, freeing the princess and restoring peace to the Mushroom Kingdom.`,
+
+  2: `Following a strange dream, Mario finds himself in Subcon, a peaceful land terrorized by the evil frog king Wart. Wart, who despises vegetables above all things, has enslaved the Subcon people and sealed them away using a magical curse.
+
+Mario, Luigi, Princess Toadstool, and Toad each bring unique abilities to the adventure — Luigi leaps high, Peach floats gracefully, Toad lifts objects with speed, and Mario offers balanced strength. Across seven worlds of bizarre landscapes, the heroes pull vegetables and enemies from the ground to hurl back at Wart's forces, ultimately confronting the frog king and liberating Subcon from his tyranny.`,
+
+  3: `Bowser's seven children — the Koopalings — have each stolen the magic wands of seven kings across the Mushroom World, transforming the rulers into animals. Mario must travel through eight diverse kingdoms, reclaiming each wand and restoring the kings to their rightful forms.
+
+Armed with a new array of power-up suits — the Tanooki Suit, Frog Suit, Hammer Suit, and more — Mario battles through plains, deserts, ice lands, giant lands, and sky worlds. Each kingdom is ruled by a different Koopaling, and Bowser himself lurks in the final Dark Land castle, holding Princess Toadstool captive once again.`,
+
+  4: `Princess Daisy of Sarasaland has been kidnapped by the mysterious alien conqueror Tatanga, who plans to marry her and use her as part of his galactic domination scheme. Mario travels across four kingdoms — Birabuto, Muda, Easton, and Chai — each inspired by real-world cultures including Egypt, China, Easter Island, and ancient kingdoms.
+
+Fighting through entirely new enemies and underwater stages, Mario pilots a submarine and a plane to navigate Sarasaland's varied terrain. After defeating Tatanga in an aerial battle, he rescues Princess Daisy and drives the alien invader from the peaceful land.`,
+
+  5: `After defeating Bowser yet again, Mario and Princess Peach take a vacation to Dinosaur Land. While Mario naps on the beach, Peach is kidnapped by Bowser's children — the Koopalings — who have also imprisoned the friendly dinosaurs known as Yoshis inside giant eggs.
+
+Mario befriends Yoshi, a lovable green dinosaur who can swallow enemies and gain special powers from different colored shells. Together they travel through nine worlds of lush forests, ghost houses, and sky castles, defeating each Koopaling and ultimately confronting Bowser in his flying airship above Dinosaur Land.`,
+
+  6: `In the Mushroom Kingdom, a grand prix racing circuit has been established, featuring eight drivers — Mario, Luigi, Princess Peach, Toad, Yoshi, Donkey Kong Jr., Koopa Troopa, and Bowser — competing across five cups on twenty different tracks.
+
+Racers collect item boxes to hurl red shells, drop banana peels, deploy stars, and launch lightning bolts at their rivals. The tracks wind through Rainbow Road in the stars, Bowser's Castle, Koopa Beach, and Ghost Valley, with players jostling for position across three engine classes. Only the most skilled driver will claim the golden trophy of each cup and be crowned champion of the Mushroom Kingdom Grand Prix.`,
+
+  7: `The Super Mario Bros. series returns in stunning 16-bit glory as Mario embarks on four classic adventures remade and brought together in one definitive collection. The original Super Mario Bros., its Japanese sequel The Lost Levels, Super Mario Bros. 2, and Super Mario Bros. 3 are all reimagined with upgraded graphics and sound while preserving the gameplay that defined a generation.
+
+Players can now save their progress for the first time in the series, easing the journey through Bowser's worlds and the Subcon dreamscape alike. Super Mario All-Stars stands as a love letter to the golden era of Nintendo platformers, preserving four legendary adventures in one treasured cartridge.`,
+
+  8: `Six years after the events of Super Mario World, Baby Mario falls from the sky onto the back of a Yoshi while being transported by a stork. Kamek, the evil Magikoopa, has kidnapped Baby Mario's brother — Baby Luigi — and it is up to Yoshi and the other island Yoshis to carry Baby Mario across six island worlds to rescue his sibling.
+
+Rendered in a hand-drawn crayon art style that set it apart from every game before it, Yoshi's Island sees the lovable dinosaurs flutter-jumping, ground-pounding, and throwing eggs at Kamek's minions. At journey's end, the Yoshis confront Kamek and the Baby Bowser he serves, saving Baby Luigi and reuniting the two brothers.`,
+
+  9: `When Smithy, a mechanical tyrant from another dimension, crash-lands his giant sword into Star Road and shatters the Star Road into seven Star Pieces, all wishes in the world come to a halt. Mario must team up with an unlikely alliance — Princess Peach, Bowser, the mysterious puppet Geno, and the courageous Mallow — to recover the Star Pieces and restore the Star Road.
+
+Their journey takes them through Mushroom Kingdom towns, pirate ships, a sunken sea, a volcanic mountain, and ultimately into Smithy's own factory dimension. Blending traditional Mario charm with a rich turn-based RPG battle system developed by Square, Super Mario RPG remains one of the most beloved crossover adventures in gaming history.`,
+
+  10: `After years of two-dimensional adventures, Mario leaps into a fully realized three-dimensional world for the very first time. Bowser has once again kidnapped Princess Peach and scattered the Power Stars that fuel her castle across fifteen vast painting-worlds hidden within its walls.
+
+Mario dives headfirst into magical canvases — racing across Bob-omb Battlefield, swimming through Jolly Roger Bay, scaling the volcanic Lethal Lava Land — collecting Power Stars by completing diverse missions in each open-ended world. With 120 stars to find and the freedom to explore every corner of each world, Super Mario 64 forever changed what a video game could be.`,
+
+  11: `The Mushroom Kingdom's love of racing has evolved, and now sixteen racers take to the track across sixteen courses spread across four cups. Mario, Luigi, Peach, Toad, Yoshi, Donkey Kong, Wario, and Bowser compete on tracks spanning Moo Moo Farm, Koopa Troopa Beach, Toad's Turnpike, and the iconic Rainbow Road stretching impossibly across the night sky.
+
+Items fly in all directions — blue shells home in on first place, lightning shrinks every racer, and stars grant brief invincibility. With support for four simultaneous players, Mario Kart 64 became one of the defining multiplayer experiences of the Nintendo 64 era, its battle arenas and chaotic item exchanges forging friendships and rivalries in equal measure.`,
+
+  12: `Super Mario Bros. returns on the Game Boy Color, reimagined with enhanced graphics, new secrets, and a wealth of bonus content that expands far beyond the original NES adventure. Mario races across the same eight worlds of the Mushroom Kingdom, but now hidden challenge coins, a photo album, and a You vs. Boo race mode add layers of replayability.
+
+Players can revisit stages to find every hidden secret, compete against Boo's ghost time in time trials, and unlock additional content by completing the main quest. The game also contains a hidden Super Mario Bros. The Lost Levels, rewarding players who master the base game with an even greater challenge straight from Japan.`,
+
+  13: `Dr. Robotnik — the self-proclaimed genius inventor — has declared war on the animals of South Island. He has captured the island's creatures and imprisoned them inside his army of robots, building his forces from the living hearts of woodland animals.
+
+Sonic the Hedgehog, the world's fastest running mammal, charges through six distinct zones — Green Hill, Marble, Spring Yard, Labyrinth, Star Light, and Scrap Brain — at breathtaking speed, smashing robots to free the animals within and collecting golden rings for protection. At the end of each zone, Sonic confronts Robotnik's machines head-on. By collecting all six Chaos Emeralds hidden in special stages, Sonic can achieve the true ending and ensure lasting peace for South Island.`,
+
+  14: `Dr. Robotnik returns with an even greater army and a massive orbital weapon called the Death Egg. Sonic is joined for the first time by his loyal two-tailed fox companion Miles "Tails" Prower, who follows alongside in cooperative play.
+
+Racing through eleven action-packed zones including Chemical Plant, Casino Night, and the industrial Metropolis Zone, Sonic must gather the seven Chaos Emeralds — transformed into Super Sonic for the final battle — and pursue Robotnik all the way into space to destroy the Death Egg before it becomes operational. The stakes have never been higher, and the speed has never been greater.`,
+
+  15: `Dr. Robotnik has built a massive pinball fortress called the Veg-O-Fortress, powered by the enslaved animals of the Mushroom Hill Zone. Sonic must infiltrate the fortress not by running but by becoming a living pinball, launched through four enormous pinball machines built into the structure of Robotnik's stronghold.
+
+Bumpers, flippers, and toxic sludge pits stand between Sonic and the animals trapped at the heart of each machine. Sonic must navigate treacherous hazards, activate multi-ball events, and reach the top of each table to rescue the captive animals, ultimately confronting Robotnik at the peak of the Veg-O-Fortress.`,
+
+  16: `After the events aboard the Death Egg, Sonic crash-lands on Angel Island — a mysterious floating landmass kept aloft by the power of the Master Emerald. The island is guarded by Knuckles the Echidna, who has been deceived by Robotnik into believing Sonic is a thief come to steal the island's treasures.
+
+Knuckles ambushes Sonic and steals the Chaos Emeralds, scattering them across the island's six zones — Hydrocity, Marble Garden, Carnival Night, IceCap, Launch Base, and more. Sonic and Tails must recover the emeralds, unravel Robotnik's true scheme aboard the re-launched Death Egg, and help Knuckles see through the doctor's deception before it is too late.`
+};
+
+function fetchPlot(wikiKey) {
+  const game = GAMES.find(g => g.wiki === wikiKey);
+  const el = document.getElementById("plot-content");
+  const plot = game ? PLOTS[game.id] : null;
+
+  if (plot) {
+    el.className = "plot-text";
+    el.innerHTML = plot.split("\n\n").filter(p => p.trim()).map(p => `<p>${p.trim()}</p>`).join("");
+  } else {
+    el.className = "plot-error";
+    el.textContent = "No plot available for this title.";
+  }
+}
+
+// ─── MODAL ────────────────────────────────────────────────────────────────────
+function openModal() {
+  document.getElementById("modal-overlay").classList.add("active");
+  selectedFile = null;
+  document.getElementById("file-selected").classList.add("hidden");
+  document.getElementById("rom-error").classList.add("hidden");
+  document.getElementById("launch-btn").classList.remove("visible","disabled");
+  document.getElementById("rom-input").value = "";
+
+  if (currentGame) {
+    const info = PLATFORM_INFO[currentGame.platform] || { exts:[], label:"Unknown" };
+    document.getElementById("modal-game-title").textContent = currentGame.title;
+    document.getElementById("modal-expected-fmt").textContent =
+      info.exts.map(e => "." + e).join(", ") + "  (" + info.label + ")";
+  }
+}
+
+function closeModal() {
+  document.getElementById("modal-overlay").classList.remove("active");
+}
+
+// ─── PLATFORM → VALID EXTENSIONS MAP ─────────────────────────────────────────
+const PLATFORM_INFO = {
+  "NES":        { exts: ["nes","fds"],              label: "Nintendo Entertainment System" },
+  "SNES":       { exts: ["sfc","smc"],              label: "Super Nintendo" },
+  "Game Boy":   { exts: ["gb"],                     label: "Game Boy" },
+  "GBC":        { exts: ["gbc","gb"],               label: "Game Boy Color" },
+  "GBA":        { exts: ["gba"],                    label: "Game Boy Advance" },
+  "N64":        { exts: ["z64","v64","n64"],         label: "Nintendo 64" },
+  "NDS":        { exts: ["nds"],                    label: "Nintendo DS" },
+  "Mega Drive": { exts: ["gen","bin","smd","md"],   label: "Sega Mega Drive / Genesis" },
+  "Game Gear":  { exts: ["gg"],                     label: "Sega Game Gear" },
+  "Master System":{ exts: ["sms"],                  label: "Sega Master System" },
+};
+
+// ─── ROM HEADER READER ───────────────────────────────────────────────────────
+// Each platform stores its internal game title at a known byte offset in the ROM.
+// We read those bytes, decode them as ASCII, strip nulls/padding, and compare
+// against the expected romTitles list for the current game.
+
+function readRomTitle(buffer, platform) {
+  const u8 = new Uint8Array(buffer);
+
+  // Helper: read ASCII string from byte range, trim nulls and whitespace
+  function readStr(start, len) {
+    let s = "";
+    for (let i = start; i < start + len && i < u8.length; i++) {
+      const c = u8[i];
+      if (c === 0) break;
+      s += String.fromCharCode(c);
+    }
+    return s.trim().toUpperCase();
+  }
+
+  switch (platform) {
+    case "NES": {
+      // NES ROMs have no internal game title in the iNES header.
+      // We only verify the iNES magic bytes "NES\x1A" to confirm it's a real NES ROM.
+      // Identity check is skipped — extension alone is sufficient.
+      const isNES = (u8[0] === 0x4E && u8[1] === 0x45 && u8[2] === 0x53 && u8[3] === 0x1A);
+      const isFDS = (u8[0] === 0x46 && u8[1] === 0x44 && u8[2] === 0x53); // "FDS"
+      return { title: null, isValidFormat: isNES || isFDS };
+    }
+    case "Mega Drive": {
+      // Sega Mega Drive headers vary wildly across regions and ROM dumps.
+      // We read the title but return null so identity check is skipped —
+      // extension alone (.gen, .bin, .smd, .md) is the validation.
+      return { title: null, isValidFormat: true };
+    }
+    case "SNES": {
+      // SNES ROMs: title at offset 0x7FC0 (LoROM) or 0xFFC0 (HiROM), 21 bytes
+      // Try LoROM first, then HiROM
+      const loRom = readStr(0x7FC0, 21);
+      const hiRom = readStr(0xFFC0, 21);
+      // Pick whichever looks more like printable ASCII text
+      const loScore = [...loRom].filter(c => c >= ' ' && c <= '~').length;
+      const hiScore = [...hiRom].filter(c => c >= ' ' && c <= '~').length;
+      return { title: loScore >= hiScore ? loRom : hiRom, isValidFormat: true };
+    }
+    case "Game Boy":
+    case "GBC": {
+      // GB/GBC: title at 0x0134–0x0143, 16 bytes
+      return { title: readStr(0x0134, 16), isValidFormat: true };
+    }
+    case "GBA": {
+      // GBA: title at 0x00A0, 12 bytes
+      return { title: readStr(0x00A0, 12), isValidFormat: true };
+    }
+    case "N64": {
+      // N64: title at offset 0x20, 20 bytes (big-endian .z64 format)
+      // Also handle byteswapped .v64 (swap every 2 bytes)
+      const magic = u8[0];
+      let title = "";
+      if (magic === 0x80) {
+        // .z64 big-endian — normal
+        title = readStr(0x20, 20);
+      } else if (magic === 0x37) {
+        // .v64 byteswapped — swap pairs
+        const tmp = new Uint8Array(Math.min(buffer.byteLength, 0x50));
+        for (let i = 0; i < tmp.length; i += 2) {
+          tmp[i]   = u8[i + 1] || 0;
+          tmp[i+1] = u8[i]     || 0;
+        }
+        for (let i = 0x20; i < 0x34 && i < tmp.length; i++) {
+          const c = tmp[i]; if (c === 0) break;
+          title += String.fromCharCode(c);
+        }
+        title = title.trim().toUpperCase();
+      } else {
+        title = readStr(0x20, 20);
+      }
+      return { title, isValidFormat: true };
+    }
+    default:
+      return { title: null, isValidFormat: true };
+  }
+}
+
+function normalizeTitle(str) {
+  return str
+    .toUpperCase()
+    .replace(/[^A-Z0-9 ]/g, " ")  // strip ALL special chars including +, ', -, .
+    .replace(/\s+/g, " ")          // collapse multiple spaces
+    .trim();
+}
+
+function titleMatchesGame(romTitle, game) {
+  if (!romTitle || !game.romTitles) return null;
+  const normRom = normalizeTitle(romTitle);
+  return game.romTitles.some(t => {
+    const normT = normalizeTitle(t);
+    // Match if either string contains the other (handles truncated headers)
+    return normRom.includes(normT) || normT.includes(normRom);
+  });
+}
+
+async function handleFile(input) {
+  const file = input.files ? input.files[0] : input; // support both real input and fake {files:[f]}
+  if (!file) return;
+
+  const errorBox    = document.getElementById("rom-error");
+  const errorTitle  = document.getElementById("rom-error-title");
+  const errorDetail = document.getElementById("rom-error-detail");
+  const fileRow     = document.getElementById("file-selected");
+  const fileName    = document.getElementById("file-name");
+  const launchBtn   = document.getElementById("launch-btn");
+
+  // Show filename immediately
+  fileName.textContent = file.name;
+  fileRow.classList.remove("hidden");
+  launchBtn.classList.add("visible");
+  errorBox.classList.add("hidden");
+  selectedFile = null;
+
+  const ext = file.name.split(".").pop().toLowerCase();
+  const platform = currentGame ? currentGame.platform : "";
+  const info = PLATFORM_INFO[platform] || { exts: [], label: platform };
+
+  // ── Step 1: Extension check ───────────────────────────────────────────────
+  if (info.exts.length && !info.exts.includes(ext)) {
+    errorTitle.textContent  = "Wrong file format";
+    errorDetail.textContent =
+      `.${ext} files are not valid for ${currentGame.title} (${platform}). ` +
+      `Please upload: ${info.exts.map(e => "." + e).join(", ")}.`;
+    errorBox.classList.remove("hidden");
+    launchBtn.classList.add("disabled");
+    return;
+  }
+
+  // ── Step 2: Read ROM header and verify internal game title ────────────────
+  // Read only the first 64KB — enough for any header
+  const slice = file.slice(0, 65536);
+  let buffer;
+  try {
+    buffer = await slice.arrayBuffer();
+  } catch(e) {
+    // Can't read — allow with a warning (don't block)
+    selectedFile = file;
+    launchBtn.classList.remove("disabled");
+    return;
+  }
+
+  const { title: romTitle, isValidFormat } = readRomTitle(buffer, platform);
+
+  // ── Step 3: Format sanity check (e.g. .nes file must have iNES magic) ─────
+  if (platform === "NES" && !isValidFormat) {
+    errorTitle.textContent  = "Invalid NES ROM";
+    errorDetail.textContent =
+      `This file doesn't appear to be a valid NES or FDS ROM (missing iNES/FDS header). ` +
+      `Make sure the file is not corrupted and is in .nes or .fds format.`;
+    errorBox.classList.remove("hidden");
+    launchBtn.classList.add("disabled");
+    return;
+  }
+
+  // ── Step 4: Game identity check ───────────────────────────────────────────
+  if (romTitle !== null && currentGame && currentGame.romTitles) {
+    const matched = titleMatchesGame(romTitle, currentGame);
+
+    if (matched === false) {
+      // Read what game this ROM actually is (check all games)
+      let foundGame = null;
+      for (const g of GAMES) {
+        if (g.id !== currentGame.id && titleMatchesGame(romTitle, g) === true) {
+          foundGame = g; break;
+        }
+      }
+
+      const detectedName = romTitle || "Unknown";
+      errorTitle.textContent = "Wrong game ROM";
+      errorDetail.textContent =
+        `This ROM is "${detectedName}"` +
+        (foundGame ? ` (matches: ${foundGame.title})` : "") +
+        `, but you are on the page for "${currentGame.title}". ` +
+        `Please upload the correct ROM for this game.`;
+      errorBox.classList.remove("hidden");
+      launchBtn.classList.add("disabled");
+      return;
+    }
+    // matched === true → correct game, or matched === null → couldn't verify, allow
+  }
+
+  // ── All checks passed ─────────────────────────────────────────────────────
+  selectedFile = file;
+  launchBtn.classList.remove("disabled");
+}
+
+// Drag & drop
+const fileDrop = document.getElementById("file-drop");
+fileDrop.addEventListener("dragover", e => { e.preventDefault(); fileDrop.classList.add("dragover"); });
+fileDrop.addEventListener("dragleave", () => fileDrop.classList.remove("dragover"));
+fileDrop.addEventListener("drop", e => {
+  e.preventDefault();
+  fileDrop.classList.remove("dragover");
+  const f = e.dataTransfer.files[0];
+  if (f) handleFile({ files: [f] });
+});
+
+// ─── EMULATOR ─────────────────────────────────────────────────────────────────
+function detectCore(filename) {
+  const ext = filename.split(".").pop().toLowerCase();
+  const map = {
+    nes:"nes", fds:"nes",
+    sfc:"snes", smc:"snes",
+    gba:"gba",
+    gb:"gb", gbc:"gb",
+    gen:"segaMD", bin:"segaMD", smd:"segaMD", md:"segaMD",
+    z64:"n64", v64:"n64", n64:"n64",
+    nds:"nds",
+    sms:"segaMS", gg:"segaGG",
+    pce:"pce", col:"coleco", a26:"atari2600"
+  };
+  return map[ext] || "snes";
+}
+
+let emuScriptLoaded = false;
+let romObjectURL = null;
+
+function showLoadingScreen(container) {
+  const div = document.createElement("div");
+  div.className = "emu-loading-screen";
+  div.id = "emu-loading";
+  div.innerHTML = `
+    <div class="emu-loading-title">Loading Emulator</div>
+    <div class="emu-loading-bar"></div>
+    <div class="emu-loading-sub">Fetching emulator core from EmulatorJS…</div>`;
+  container.appendChild(div);
+}
+
+function hideLoadingScreen() {
+  const el = document.getElementById("emu-loading");
+  if (el) el.remove();
+}
+
+function showErrorScreen(container, msg, steps) {
+  hideLoadingScreen();
+  const div = document.createElement("div");
+  div.className = "emu-error-screen";
+  div.id = "emu-error";
+  div.innerHTML = `
+    <div class="emu-error-title">⚠ Emulator Failed to Load</div>
+    <div class="emu-error-msg">${msg}</div>
+    ${steps ? `<ul class="emu-error-steps">${steps.map(s=>`<li>${s}</li>`).join("")}</ul>` : ""}
+    <button class="emu-retry-btn" onclick="closeEmulator()">← Back to Library</button>`;
+  container.appendChild(div);
+}
+
+function launchEmulator() {
+  // selectedFile is only set when ALL validation passes — null means blocked
+  if (!selectedFile) return;
+  closeModal();
+
+  const core = detectCore(selectedFile.name);
+  if (romObjectURL) { URL.revokeObjectURL(romObjectURL); romObjectURL = null; }
+  romObjectURL = URL.createObjectURL(selectedFile);
+
+  const emuWrap = document.getElementById("emulator-wrap");
+  const container = document.getElementById("emulator-container");
+  const gameDiv = document.getElementById("game");
+  const statusEl = document.getElementById("emu-status");
+
+  // Clear any previous emulator state
+  if (window.EJS_emulator) {
+    try { window.EJS_emulator.gameManager.exit(); } catch(e){}
+    window.EJS_emulator = null;
+  }
+  gameDiv.innerHTML = "";
+  const oldErr = document.getElementById("emu-error");
+  if (oldErr) oldErr.remove();
+
+  // Set global EJS variables BEFORE loading the script
+  window.EJS_player      = "#game";
+  window.EJS_core        = core;
+  window.EJS_gameUrl     = romObjectURL;
+  window.EJS_pathtodata  = "https://cdn.emulatorjs.org/stable/data/";
+  window.EJS_startOnLoaded = true;
+  window.EJS_color       = "#ffffff";
+  window.EJS_backgroundColor = "#000000";
+  window.EJS_Buttons     = { playPause:true, restart:true, mute:true, settings:true, fullscreen:true, saveState:true, loadState:true, gamepad:true, cheat:false };
+
+  // Emulator ready callback
+  window.EJS_onGameStart = function() {
+    hideLoadingScreen();
+    if (statusEl) { statusEl.textContent = "Running"; statusEl.className = "emulator-status ready"; }
+  };
+
+  emuWrap.classList.add("active");
+  document.body.style.overflow = "hidden";
+  showLoadingScreen(container);
+  if (statusEl) { statusEl.textContent = "Loading…"; statusEl.className = "emulator-status loading"; }
+
+  // Load EmulatorJS loader script directly into the page (not an iframe)
+  const existingScript = document.getElementById("ejs-loader");
+  if (existingScript) existingScript.remove();
+
+  const script = document.createElement("script");
+  script.id = "ejs-loader";
+  script.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
+
+  script.onload = function() {
+    // Script loaded — EJS will auto-init using the window.EJS_* globals
+    // Give it 15s before showing a timeout warning
+    setTimeout(function() {
+      const loading = document.getElementById("emu-loading");
+      if (loading) {
+        // Still showing loading after 15s — show guidance
+        showErrorScreen(container,
+          "The emulator is taking longer than expected. This can happen if the ROM format doesn't match the detected core, or if the CDN is slow.",
+          [
+            `Detected core: <strong>${core}</strong> for file <strong>${selectedFile.name}</strong>`,
+            "Make sure your ROM file is not corrupted or zipped (.zip files are not supported — extract first).",
+            "Try a different browser (Chrome or Edge recommended).",
+            "If using Firefox, go to about:config and allow cross-origin requests."
+          ]
+        );
+        if (statusEl) { statusEl.textContent = "Error"; statusEl.className = "emulator-status"; statusEl.style.color="#e53935"; }
+      }
+    }, 15000);
+  };
+
+  script.onerror = function() {
+    showErrorScreen(container,
+      "Could not load EmulatorJS from the CDN. You may be offline or the CDN is blocked.",
+      [
+        "Check your internet connection.",
+        "Disable any ad-blocker or firewall that may block cdn.emulatorjs.org.",
+        "Try opening the HTML file in Chrome or Edge."
+      ]
+    );
+    if (statusEl) { statusEl.textContent = "Error"; statusEl.className = "emulator-status"; statusEl.style.color="#e53935"; }
+  };
+
+  document.body.appendChild(script);
+}
+
+function closeEmulator() {
+  // ── 1. Stop the emulator core ──────────────────────────────────────────────
+  try { if (window.EJS_emulator) { window.EJS_emulator.gameManager.exit(); } } catch(e){}
+  try { if (window.EJS_emulator) { window.EJS_emulator.pause(); } } catch(e){}
+
+  // ── 2. Kill every AudioContext on the page ────────────────────────────────
+  // EmulatorJS creates one (or more) AudioContext objects. We close them all.
+  if (window._ejsAudioCtx) {
+    try { window._ejsAudioCtx.close(); } catch(e){}
+    window._ejsAudioCtx = null;
+  }
+  // Also sweep through any AudioContext attached to the emulator object
+  try {
+    const ac = window.EJS_emulator?.gameManager?.Module?.SDL2?.audioContext
+            || window.EJS_emulator?.gameManager?.audioContext
+            || window.EJS_emulator?.audioContext;
+    if (ac && ac.state !== "closed") ac.close();
+  } catch(e){}
+
+  // Nuclear option: close ALL AudioContexts the browser has open for this page
+  // by patching the constructor so every instance is tracked, then closing them.
+  if (window.__allAudioContexts) {
+    window.__allAudioContexts.forEach(ctx => { try { ctx.close(); } catch(e){} });
+    window.__allAudioContexts = [];
+  }
+
+  // ── 3. Silence all <audio> and <video> elements EJS may have created ──────
+  document.querySelectorAll("audio, video").forEach(el => {
+    try { el.pause(); el.src = ""; el.load(); } catch(e){}
+  });
+
+  // ── 4. Wipe EJS global state ───────────────────────────────────────────────
+  const ejsGlobals = [
+    "EJS_emulator","EJS_player","EJS_core","EJS_gameUrl","EJS_pathtodata",
+    "EJS_startOnLoaded","EJS_color","EJS_backgroundColor","EJS_Buttons",
+    "EJS_onGameStart","EmulatorJS","_emulator"
+  ];
+  ejsGlobals.forEach(k => { try { delete window[k]; } catch(e){ window[k] = undefined; } });
+
+  // ── 5. Remove the loader script tag so it re-injects cleanly next time ────
+  const s = document.getElementById("ejs-loader");
+  if (s) s.remove();
+
+  // ── 6. Clear the #game div (removes canvas, audio nodes, workers) ─────────
+  const gameDiv = document.getElementById("game");
+  if (gameDiv) {
+    // Clone trick: replaces element with a fresh copy, killing all event listeners
+    const fresh = gameDiv.cloneNode(false);
+    gameDiv.parentNode.replaceChild(fresh, gameDiv);
+  }
+
+  // ── 7. Terminate any lingering Web Workers ────────────────────────────────
+  if (window.__ejsWorkers) {
+    window.__ejsWorkers.forEach(w => { try { w.terminate(); } catch(e){} });
+    window.__ejsWorkers = [];
+  }
+
+  // ── 8. Revoke ROM object URL ───────────────────────────────────────────────
+  if (romObjectURL) { URL.revokeObjectURL(romObjectURL); romObjectURL = null; }
+
+  // ── 9. Hide overlay & restore scroll ──────────────────────────────────────
+  document.getElementById("emulator-wrap").classList.remove("active");
+  document.body.style.overflow = "";
+
+  // ── 10. Clean up loading/error screens ────────────────────────────────────
+  ["emu-error","emu-loading"].forEach(id => { const el=document.getElementById(id); if(el) el.remove(); });
+
+  // ── 11. Reset status badge ────────────────────────────────────────────────
+  const statusEl = document.getElementById("emu-status");
+  if (statusEl) { statusEl.textContent = "Loading…"; statusEl.className = "emulator-status loading"; statusEl.style.color = ""; }
+}
+
+// Patch AudioContext globally so we can track and close every instance EJS creates
+(function() {
+  const OrigAudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!OrigAudioContext) return;
+  window.__allAudioContexts = [];
+  const Patched = function(...args) {
+    const ctx = new OrigAudioContext(...args);
+    window.__allAudioContexts.push(ctx);
+    return ctx;
+  };
+  Patched.prototype = OrigAudioContext.prototype;
+  window.AudioContext = Patched;
+  if (window.webkitAudioContext) window.webkitAudioContext = Patched;
+})();
+
+// Close modal on backdrop click
+document.getElementById("modal-overlay").addEventListener("click", function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ─── NAV LOGO ─────────────────────────────────────────────────────────────────
+document.getElementById("nav-logo").addEventListener("click", function(e) {
+  e.preventDefault();
+  showHome();
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderGrid("all");
+</script>
+</body>
+</html>
